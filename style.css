@@ -1,0 +1,951 @@
+:root {
+  --airbnbCuenca2026_colorFondo: oklch(97.5% 0.012 250);
+  --airbnbCuenca2026_colorSuperficie: oklch(99% 0.006 250);
+  --airbnbCuenca2026_colorSuperficieSuave: oklch(95.3% 0.014 248);
+  --airbnbCuenca2026_colorLinea: oklch(86.5% 0.022 248);
+  --airbnbCuenca2026_colorTexto: oklch(24% 0.032 252);
+  --airbnbCuenca2026_colorTextoSuave: oklch(45% 0.032 252);
+  --airbnbCuenca2026_colorTextoMuted: oklch(60% 0.026 252);
+  --airbnbCuenca2026_colorIngreso: oklch(58% 0.2 257);
+  --airbnbCuenca2026_colorIngresoSuave: oklch(94.5% 0.045 257);
+  --airbnbCuenca2026_colorCosto: oklch(62% 0.21 20);
+  --airbnbCuenca2026_colorCostoSuave: oklch(95% 0.045 20);
+  --airbnbCuenca2026_colorUtilidad: oklch(62% 0.17 158);
+  --airbnbCuenca2026_colorUtilidadSuave: oklch(94.8% 0.046 158);
+  --airbnbCuenca2026_colorAdvertencia: oklch(72% 0.15 80);
+  --airbnbCuenca2026_sombraPanel: 0 22px 56px oklch(38% 0.04 245 / 0.11);
+  --airbnbCuenca2026_sombraSuave: 0 10px 28px oklch(38% 0.04 245 / 0.08);
+  --airbnbCuenca2026_radioTarjeta: 22px;
+  --airbnbCuenca2026_radioControl: 16px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  background: var(--airbnbCuenca2026_colorFondo);
+}
+
+body {
+  margin: 0;
+  color: var(--airbnbCuenca2026_colorTexto);
+  background:
+    linear-gradient(180deg, oklch(95% 0.016 255), var(--airbnbCuenca2026_colorFondo) 360px);
+  font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  font-size: 14px;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid oklch(70% 0.12 255 / 0.45);
+  outline-offset: 2px;
+}
+
+.airbnbCuenca2026_aplicacion {
+  width: min(1520px, 100%);
+  margin: 0 auto;
+  padding: 22px;
+}
+
+.airbnbCuenca2026_encabezadoSuperior {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 18px;
+  padding: 18px 20px;
+  border: 1px solid var(--airbnbCuenca2026_colorLinea);
+  border-radius: calc(var(--airbnbCuenca2026_radioTarjeta) + 4px);
+  background: oklch(98.4% 0.006 245 / 0.92);
+  box-shadow: var(--airbnbCuenca2026_sombraPanel);
+  cursor: pointer;
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.airbnbCuenca2026_encabezadoSuperior:hover {
+  border-color: oklch(74% 0.09 257);
+  box-shadow: 0 24px 62px oklch(38% 0.04 245 / 0.14);
+}
+
+.airbnbCuenca2026_encabezadoSuperior:active {
+  transform: translateY(1px);
+}
+
+.airbnbCuenca2026_encabezadoSuperior:focus-visible {
+  outline: 3px solid oklch(70% 0.12 255 / 0.45);
+  outline-offset: 3px;
+}
+
+.airbnbCuenca2026_encabezadoIdentidad {
+  min-width: 0;
+}
+
+.airbnbCuenca2026_etiquetaCiudad {
+  margin: 0 0 4px;
+  color: var(--airbnbCuenca2026_colorIngreso);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.airbnbCuenca2026_tituloPrincipal {
+  margin: 0;
+  color: var(--airbnbCuenca2026_colorTexto);
+  font-size: 1.35rem;
+  line-height: 1.15;
+  letter-spacing: 0;
+}
+
+.airbnbCuenca2026_resumenOperacion {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.airbnbCuenca2026_resumenDato,
+.airbnbCuenca2026_chipInformativo,
+.airbnbCuenca2026_chipEstado {
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  padding: 5px 10px;
+  border: 1px solid var(--airbnbCuenca2026_colorLinea);
+  border-radius: 999px;
+  background: var(--airbnbCuenca2026_colorSuperficie);
+  color: var(--airbnbCuenca2026_colorTextoSuave);
+  font-size: 0.72rem;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.airbnbCuenca2026_resumenDato strong {
+  margin-right: 5px;
+  color: var(--airbnbCuenca2026_colorTexto);
+}
+
+.airbnbCuenca2026_chipDescargaPdf {
+  display: inline-grid;
+  min-height: 30px;
+  place-items: center;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--airbnbCuenca2026_colorTexto);
+  color: oklch(98% 0.006 250);
+  font-size: 0.7rem;
+  font-weight: 800;
+}
+
+.airbnbCuenca2026_contenedorDashboard {
+  display: grid;
+  grid-template-columns: minmax(300px, 380px) minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.airbnbCuenca2026_panelConfiguracion {
+  position: sticky;
+  top: 16px;
+  max-height: calc(100vh - 32px);
+  overflow: auto;
+  padding-right: 2px;
+}
+
+.airbnbCuenca2026_formularioSimulador {
+  display: grid;
+  gap: 10px;
+}
+
+.airbnbCuenca2026_bloqueConfiguracion,
+.airbnbCuenca2026_panelDesglose,
+.airbnbCuenca2026_panelGrafico,
+.airbnbCuenca2026_panelTabla,
+.airbnbCuenca2026_tarjetaKpi,
+.airbnbCuenca2026_indicadorSecundario {
+  border: 1px solid var(--airbnbCuenca2026_colorLinea);
+  border-radius: var(--airbnbCuenca2026_radioTarjeta);
+  background: var(--airbnbCuenca2026_colorSuperficie);
+  box-shadow: var(--airbnbCuenca2026_sombraPanel);
+}
+
+.airbnbCuenca2026_bloqueConfiguracion {
+  padding: 0;
+  overflow: hidden;
+}
+
+.airbnbCuenca2026_acordeonConfiguracion {
+  transition: box-shadow 180ms ease, border-color 180ms ease, transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.airbnbCuenca2026_acordeonConfiguracion[open] {
+  border-color: oklch(78% 0.07 257);
+  box-shadow: var(--airbnbCuenca2026_sombraPanel);
+}
+
+.airbnbCuenca2026_acordeonConfiguracion:not([open]) {
+  box-shadow: var(--airbnbCuenca2026_sombraSuave);
+}
+
+.airbnbCuenca2026_resumenAcordeon {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 10px;
+  min-height: 60px;
+  padding: 12px 14px;
+  list-style: none;
+  cursor: pointer;
+  user-select: none;
+}
+
+.airbnbCuenca2026_resumenAcordeon::-webkit-details-marker {
+  display: none;
+}
+
+.airbnbCuenca2026_resumenAcordeon::marker {
+  content: "";
+}
+
+.airbnbCuenca2026_resumenAcordeon:hover {
+  background: oklch(96.4% 0.018 252);
+}
+
+.airbnbCuenca2026_resumenAcordeon:focus-visible {
+  outline: 3px solid oklch(70% 0.12 255 / 0.45);
+  outline-offset: -3px;
+}
+
+.airbnbCuenca2026_iconoAcordeon {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border-radius: 999px;
+  color: var(--airbnbCuenca2026_colorIngreso);
+  background: var(--airbnbCuenca2026_colorIngresoSuave);
+}
+
+.airbnbCuenca2026_iconoAcordeon svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.airbnbCuenca2026_iconoPrecios {
+  color: oklch(58% 0.2 257);
+  background: oklch(94.5% 0.045 257);
+}
+
+.airbnbCuenca2026_iconoFeriados {
+  color: var(--airbnbCuenca2026_colorAdvertencia);
+  background: oklch(95.5% 0.055 80);
+}
+
+.airbnbCuenca2026_iconoClientes,
+.airbnbCuenca2026_iconoDepartamentos {
+  color: var(--airbnbCuenca2026_colorUtilidad);
+  background: var(--airbnbCuenca2026_colorUtilidadSuave);
+}
+
+.airbnbCuenca2026_iconoCostos {
+  color: var(--airbnbCuenca2026_colorCosto);
+  background: var(--airbnbCuenca2026_colorCostoSuave);
+}
+
+.airbnbCuenca2026_textoAcordeon {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.airbnbCuenca2026_descripcionAcordeon {
+  color: var(--airbnbCuenca2026_colorTextoMuted);
+  font-size: 0.66rem;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.airbnbCuenca2026_flechaAcordeon {
+  width: 9px;
+  height: 9px;
+  border-right: 2px solid var(--airbnbCuenca2026_colorTextoMuted);
+  border-bottom: 2px solid var(--airbnbCuenca2026_colorTextoMuted);
+  transform: rotate(45deg);
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.airbnbCuenca2026_acordeonConfiguracion[open] .airbnbCuenca2026_flechaAcordeon {
+  transform: rotate(225deg);
+}
+
+.airbnbCuenca2026_contenidoAcordeon {
+  display: grid;
+  gap: 10px;
+  padding: 0 14px 14px;
+  animation: airbnbCuenca2026_aparecerAcordeon 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes airbnbCuenca2026_aparecerAcordeon {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.airbnbCuenca2026_bloqueTituloLinea,
+.airbnbCuenca2026_tituloPanelLinea {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.airbnbCuenca2026_tituloSeccion,
+.airbnbCuenca2026_tituloPanel {
+  margin: 0;
+  color: var(--airbnbCuenca2026_colorTexto);
+  font-size: 0.88rem;
+  line-height: 1.25;
+  letter-spacing: 0;
+}
+
+.airbnbCuenca2026_fieldsetDepartamento {
+  display: grid;
+  gap: 10px;
+  margin: 12px 0 0;
+  padding: 12px;
+  border: 1px solid var(--airbnbCuenca2026_colorLinea);
+  border-radius: 18px;
+  background: var(--airbnbCuenca2026_colorSuperficieSuave);
+  box-shadow: 0 8px 18px oklch(38% 0.04 245 / 0.055);
+}
+
+.airbnbCuenca2026_fieldsetDepartamento legend {
+  padding: 0 6px;
+  color: var(--airbnbCuenca2026_colorTextoSuave);
+  font-size: 0.74rem;
+  font-weight: 750;
+}
+
+.airbnbCuenca2026_grupoCampo {
+  display: grid;
+  gap: 6px;
+}
+
+.airbnbCuenca2026_textoAyudaClientes {
+  margin: -4px 0 12px;
+  max-width: 62ch;
+  color: var(--airbnbCuenca2026_colorTextoSuave);
+  font-size: 0.74rem;
+  line-height: 1.45;
+}
+
+.airbnbCuenca2026_textoAyudaCampo {
+  margin: -1px 0 2px;
+  max-width: 68ch;
+  color: var(--airbnbCuenca2026_colorTextoMuted);
+  font-size: 0.68rem;
+  font-weight: 550;
+  line-height: 1.45;
+}
+
+.airbnbCuenca2026_textoAyudaDepartamentos {
+  margin: 0 0 4px;
+}
+
+.airbnbCuenca2026_grupoCampo label {
+  color: var(--airbnbCuenca2026_colorTextoSuave);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.airbnbCuenca2026_grupoCampo input,
+.airbnbCuenca2026_controlConPrefijo,
+.airbnbCuenca2026_controlConSufijo {
+  width: 100%;
+}
+
+.airbnbCuenca2026_grupoCampo input {
+  min-height: 36px;
+  border: 1px solid var(--airbnbCuenca2026_colorLinea);
+  border-radius: var(--airbnbCuenca2026_radioControl);
+  background: oklch(99% 0.004 245);
+  color: var(--airbnbCuenca2026_colorTexto);
+  padding: 8px 10px;
+  font-size: 0.84rem;
+  box-shadow: 0 5px 14px oklch(38% 0.04 245 / 0.035);
+}
+
+.airbnbCuenca2026_grupoCampo input:hover {
+  border-color: oklch(76% 0.04 245);
+}
+
+.airbnbCuenca2026_grupoCampo input[type="number"]::-webkit-outer-spin-button,
+.airbnbCuenca2026_grupoCampo input[type="number"]::-webkit-inner-spin-button {
+  margin: 0;
+  appearance: none;
+}
+
+.airbnbCuenca2026_grupoCampo input[type="number"] {
+  appearance: textfield;
+}
+
+.airbnbCuenca2026_stepperNumerico {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) 34px;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+
+.airbnbCuenca2026_stepperNumerico > input,
+.airbnbCuenca2026_stepperNumerico > .airbnbCuenca2026_controlConPrefijo,
+.airbnbCuenca2026_stepperNumerico > .airbnbCuenca2026_controlConSufijo {
+  min-width: 0;
+}
+
+.airbnbCuenca2026_botonStepper {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border: 1px solid oklch(24% 0.032 252);
+  border-radius: 999px;
+  background: var(--airbnbCuenca2026_colorTexto);
+  color: oklch(98% 0.006 250);
+  box-shadow: 0 8px 18px oklch(38% 0.04 245 / 0.08);
+  font-size: 1.08rem;
+  font-weight: 800;
+  line-height: 1;
+  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1), border-color 160ms ease, background-color 160ms ease;
+}
+
+.airbnbCuenca2026_botonStepper:hover {
+  border-color: oklch(32% 0.032 252);
+  background: oklch(31% 0.035 252);
+}
+
+.airbnbCuenca2026_botonStepper:active {
+  transform: scale(0.94);
+}
+
+.airbnbCuenca2026_botonStepperMas {
+  background: var(--airbnbCuenca2026_colorTexto);
+  border-color: oklch(24% 0.032 252);
+  color: oklch(98% 0.006 255);
+}
+
+.airbnbCuenca2026_botonStepperMas:hover {
+  background: oklch(31% 0.035 252);
+}
+
+.airbnbCuenca2026_controlConPrefijo,
+.airbnbCuenca2026_controlConSufijo {
+  display: grid;
+  align-items: center;
+  border: 1px solid var(--airbnbCuenca2026_colorLinea);
+  border-radius: var(--airbnbCuenca2026_radioControl);
+  background: oklch(99% 0.004 245);
+  overflow: hidden;
+  box-shadow: 0 5px 14px oklch(38% 0.04 245 / 0.035);
+}
+
+.airbnbCuenca2026_controlConPrefijo {
+  grid-template-columns: 34px 1fr;
+}
+
+.airbnbCuenca2026_controlConSufijo {
+  grid-template-columns: 1fr 38px;
+}
+
+.airbnbCuenca2026_controlConPrefijo span,
+.airbnbCuenca2026_controlConSufijo span {
+  display: grid;
+  min-height: 36px;
+  place-items: center;
+  color: var(--airbnbCuenca2026_colorTextoMuted);
+  background: var(--airbnbCuenca2026_colorSuperficieSuave);
+  font-size: 0.78rem;
+  font-weight: 750;
+}
+
+.airbnbCuenca2026_controlConPrefijo input,
+.airbnbCuenca2026_controlConSufijo input {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.airbnbCuenca2026_rejillaDosColumnas {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.airbnbCuenca2026_rejillaFinSemana,
+.airbnbCuenca2026_rejillaFeriado {
+  align-items: start;
+}
+
+.airbnbCuenca2026_rejillaDosColumnas.airbnbCuenca2026_rejillaFinSemana,
+.airbnbCuenca2026_rejillaDosColumnas.airbnbCuenca2026_rejillaFeriado {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.airbnbCuenca2026_areaResultados {
+  display: grid;
+  gap: 18px;
+  min-width: 0;
+}
+
+.airbnbCuenca2026_areaResultados > * {
+  min-width: 0;
+}
+
+.airbnbCuenca2026_rejillaKpi {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 18px;
+  padding: 10px 0;
+  background: linear-gradient(180deg, oklch(95% 0.016 255), var(--airbnbCuenca2026_colorFondo));
+}
+
+.airbnbCuenca2026_tarjetaKpi {
+  position: relative;
+  min-width: 0;
+  min-height: 88px;
+  padding: 14px;
+}
+
+.airbnbCuenca2026_tarjetaKpi p {
+  margin: 0 0 12px;
+  color: var(--airbnbCuenca2026_colorTextoSuave);
+  font-size: 0.74rem;
+  font-weight: 760;
+}
+
+.airbnbCuenca2026_tarjetaKpi strong {
+  display: block;
+  color: var(--airbnbCuenca2026_colorTexto);
+  font-size: 1.12rem;
+  line-height: 1.08;
+  letter-spacing: 0;
+  overflow-wrap: anywhere;
+}
+
+.airbnbCuenca2026_etiquetaKpiCorta {
+  display: none;
+}
+
+.airbnbCuenca2026_puntoKpi {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.airbnbCuenca2026_puntoIngresos {
+  background: var(--airbnbCuenca2026_colorIngreso);
+}
+
+.airbnbCuenca2026_puntoCostos {
+  background: var(--airbnbCuenca2026_colorCosto);
+}
+
+.airbnbCuenca2026_puntoUtilidad {
+  background: var(--airbnbCuenca2026_colorUtilidad);
+}
+
+.airbnbCuenca2026_puntoMargen {
+  background: var(--airbnbCuenca2026_colorTextoMuted);
+}
+
+.airbnbCuenca2026_tarjetaKpiIngresos {
+  background: linear-gradient(180deg, var(--airbnbCuenca2026_colorIngresoSuave), var(--airbnbCuenca2026_colorSuperficie) 72%);
+}
+
+.airbnbCuenca2026_tarjetaKpiCostos {
+  background: linear-gradient(180deg, var(--airbnbCuenca2026_colorCostoSuave), var(--airbnbCuenca2026_colorSuperficie) 72%);
+}
+
+.airbnbCuenca2026_tarjetaKpiUtilidad {
+  background: linear-gradient(180deg, var(--airbnbCuenca2026_colorUtilidadSuave), var(--airbnbCuenca2026_colorSuperficie) 72%);
+}
+
+.airbnbCuenca2026_panelDesglose,
+.airbnbCuenca2026_panelGrafico,
+.airbnbCuenca2026_panelTabla {
+  padding: 16px;
+  overflow: hidden;
+}
+
+.airbnbCuenca2026_rejillaDesglose,
+.airbnbCuenca2026_rejillaIndicadores {
+  display: grid;
+  gap: 12px;
+}
+
+.airbnbCuenca2026_rejillaDesglose {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.airbnbCuenca2026_itemDesglose {
+  min-width: 0;
+  min-height: 62px;
+  padding: 10px;
+  border: 1px solid var(--airbnbCuenca2026_colorLinea);
+  border-radius: var(--airbnbCuenca2026_radioTarjeta);
+  background: var(--airbnbCuenca2026_colorSuperficieSuave);
+  box-shadow: var(--airbnbCuenca2026_sombraSuave);
+  overflow: hidden;
+}
+
+.airbnbCuenca2026_itemDesglose span,
+.airbnbCuenca2026_indicadorSecundario span {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--airbnbCuenca2026_colorTextoSuave);
+  font-size: 0.72rem;
+  font-weight: 700;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.airbnbCuenca2026_itemDesglose strong,
+.airbnbCuenca2026_indicadorSecundario strong {
+  color: var(--airbnbCuenca2026_colorTexto);
+  font-size: 0.96rem;
+  letter-spacing: 0;
+  overflow-wrap: anywhere;
+}
+
+.airbnbCuenca2026_rejillaIndicadores {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+
+.airbnbCuenca2026_indicadorSecundario {
+  min-width: 0;
+  min-height: 78px;
+  padding: 12px;
+  overflow: hidden;
+}
+
+.airbnbCuenca2026_rejillaGraficos {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(280px, 0.75fr);
+  gap: 18px;
+}
+
+.airbnbCuenca2026_panelGraficoEscenarios {
+  grid-column: 1 / -1;
+}
+
+.airbnbCuenca2026_contenedorCanvas {
+  position: relative;
+  height: 310px;
+  margin-top: 14px;
+}
+
+.airbnbCuenca2026_contenedorCanvasAmplio {
+  height: 340px;
+}
+
+.airbnbCuenca2026_avisoGraficos {
+  margin: 0;
+  padding: 12px 14px;
+  border: 1px solid oklch(84% 0.08 78);
+  border-radius: var(--airbnbCuenca2026_radioTarjeta);
+  background: oklch(95% 0.05 78);
+  color: oklch(35% 0.06 78);
+  font-weight: 700;
+}
+
+.airbnbCuenca2026_tablaResponsive {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.airbnbCuenca2026_tablaEscenarios,
+.airbnbCuenca2026_tablaDepartamentos {
+  width: 100%;
+  min-width: 680px;
+  border-collapse: collapse;
+}
+
+.airbnbCuenca2026_tablaEscenarios th,
+.airbnbCuenca2026_tablaEscenarios td,
+.airbnbCuenca2026_tablaDepartamentos th,
+.airbnbCuenca2026_tablaDepartamentos td {
+  padding: 10px 9px;
+  border-bottom: 1px solid var(--airbnbCuenca2026_colorLinea);
+  text-align: right;
+  font-size: 0.78rem;
+}
+
+.airbnbCuenca2026_tablaEscenarios th,
+.airbnbCuenca2026_tablaDepartamentos th {
+  color: var(--airbnbCuenca2026_colorTextoSuave);
+  font-size: 0.68rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.airbnbCuenca2026_tablaEscenarios th:first-child,
+.airbnbCuenca2026_tablaEscenarios td:first-child,
+.airbnbCuenca2026_tablaDepartamentos th:first-child,
+.airbnbCuenca2026_tablaDepartamentos td:first-child {
+  text-align: left;
+}
+
+.airbnbCuenca2026_tablaEscenarios tbody tr:hover,
+.airbnbCuenca2026_tablaDepartamentos tbody tr:hover {
+  background: var(--airbnbCuenca2026_colorSuperficieSuave);
+}
+
+.airbnbCuenca2026_textoPositivo {
+  color: var(--airbnbCuenca2026_colorUtilidad);
+  font-weight: 760;
+}
+
+.airbnbCuenca2026_textoNegativo {
+  color: var(--airbnbCuenca2026_colorCosto);
+  font-weight: 760;
+}
+
+.airbnbCuenca2026_chipEstadoCorrecto {
+  border-color: oklch(79% 0.08 152);
+  background: var(--airbnbCuenca2026_colorUtilidadSuave);
+  color: oklch(42% 0.11 152);
+}
+
+.airbnbCuenca2026_chipEstadoAlerta {
+  border-color: oklch(84% 0.08 78);
+  background: oklch(95% 0.05 78);
+  color: oklch(38% 0.07 78);
+}
+
+@media (max-width: 1180px) {
+  .airbnbCuenca2026_contenedorDashboard {
+    grid-template-columns: 1fr;
+  }
+
+  .airbnbCuenca2026_panelConfiguracion {
+    position: static;
+    max-height: none;
+    overflow: visible;
+  }
+
+  .airbnbCuenca2026_formularioSimulador {
+    grid-template-columns: 1fr;
+    align-items: start;
+  }
+
+  .airbnbCuenca2026_rejillaIndicadores {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 820px) {
+  .airbnbCuenca2026_aplicacion {
+    padding: 14px;
+  }
+
+  .airbnbCuenca2026_encabezadoSuperior {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .airbnbCuenca2026_resumenOperacion {
+    justify-content: flex-start;
+  }
+
+  .airbnbCuenca2026_formularioSimulador,
+  .airbnbCuenca2026_rejillaGraficos {
+    grid-template-columns: 1fr;
+  }
+
+  .airbnbCuenca2026_panelGraficoEscenarios {
+    grid-column: auto;
+  }
+
+  .airbnbCuenca2026_rejillaIndicadores {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .airbnbCuenca2026_contenedorCanvas,
+  .airbnbCuenca2026_contenedorCanvasAmplio {
+    height: 280px;
+  }
+}
+
+@media (max-width: 560px) {
+  .airbnbCuenca2026_aplicacion {
+    padding: 10px;
+  }
+
+  .airbnbCuenca2026_encabezadoSuperior,
+  .airbnbCuenca2026_panelDesglose,
+  .airbnbCuenca2026_panelGrafico,
+  .airbnbCuenca2026_panelTabla {
+    padding: 12px;
+  }
+
+  .airbnbCuenca2026_resumenAcordeon {
+    min-height: 54px;
+    padding: 10px 12px;
+  }
+
+  .airbnbCuenca2026_iconoAcordeon {
+    width: 30px;
+    height: 30px;
+  }
+
+  .airbnbCuenca2026_iconoAcordeon svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .airbnbCuenca2026_descripcionAcordeon {
+    display: none;
+  }
+
+  .airbnbCuenca2026_contenidoAcordeon {
+    padding: 0 12px 12px;
+  }
+
+  .airbnbCuenca2026_stepperNumerico {
+    grid-template-columns: 32px minmax(0, 1fr) 32px;
+    gap: 6px;
+  }
+
+  .airbnbCuenca2026_botonStepper {
+    width: 32px;
+    height: 32px;
+    font-size: 1rem;
+  }
+
+  .airbnbCuenca2026_tituloPrincipal {
+    font-size: 1.08rem;
+  }
+
+  .airbnbCuenca2026_rejillaDosColumnas {
+    grid-template-columns: 1fr;
+  }
+
+  .airbnbCuenca2026_tituloPanelLinea {
+    align-items: flex-start;
+    margin-bottom: 10px;
+  }
+
+  .airbnbCuenca2026_tituloPanel {
+    font-size: 0.82rem;
+  }
+
+  .airbnbCuenca2026_rejillaKpi {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+    margin-bottom: 12px;
+    padding: 8px 0;
+  }
+
+  .airbnbCuenca2026_rejillaDesglose {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 5px;
+  }
+
+  .airbnbCuenca2026_itemDesglose {
+    min-height: 50px;
+    padding: 7px;
+  }
+
+  .airbnbCuenca2026_itemDesglose span {
+    margin-bottom: 4px;
+    font-size: 0.48rem;
+  }
+
+  .airbnbCuenca2026_itemDesglose strong {
+    font-size: 0.58rem;
+  }
+
+  .airbnbCuenca2026_rejillaIndicadores {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .airbnbCuenca2026_indicadorSecundario {
+    min-height: 68px;
+    padding: 10px;
+  }
+
+  .airbnbCuenca2026_indicadorSecundario span {
+    margin-bottom: 6px;
+    font-size: 0.62rem;
+  }
+
+  .airbnbCuenca2026_indicadorSecundario strong {
+    font-size: 0.9rem;
+  }
+
+  .airbnbCuenca2026_tarjetaKpi {
+    min-height: 66px;
+    padding: 8px;
+  }
+
+  .airbnbCuenca2026_tarjetaKpi p {
+    margin-bottom: 6px;
+    font-size: 0.54rem;
+  }
+
+  .airbnbCuenca2026_tarjetaKpi strong {
+    font-size: 0.68rem;
+  }
+
+  .airbnbCuenca2026_puntoKpi {
+    top: 8px;
+    right: 8px;
+    width: 7px;
+    height: 7px;
+  }
+
+  .airbnbCuenca2026_etiquetaKpiCompleta {
+    display: none;
+  }
+
+  .airbnbCuenca2026_etiquetaKpiCorta {
+    display: inline;
+  }
+}
